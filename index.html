@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gartenplaner - Dein digitaler Gartenassistent</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🌱 Gartenplaner</h1>
+            <p>Plane deinen Garten mit Tipps zu Fruchtfolgen, guter Nachbarschaft und Pflege</p>
+        </header>
+
+        <main>
+            <div class="controls">
+                <button id="addPlantBtn" class="btn btn-primary">+ Pflanze hinzufügen</button>
+                <button id="clearGardenBtn" class="btn btn-secondary">Garten leeren</button>
+                <button id="saveGardenBtn" class="btn btn-success">Garten speichern</button>
+                <button id="loadGardenBtn" class="btn btn-info">Garten laden</button>
+            </div>
+
+            <div class="garden-section">
+                <h2>Dein Garten</h2>
+                <div id="gardenGrid" class="garden-grid">
+                    <!-- Gartenbeete werden hier dynamisch erstellt -->
+                </div>
+            </div>
+
+            <div class="plant-library">
+                <h2>Pflanzenbibliothek</h2>
+                <div class="plant-categories">
+                    <button class="category-btn active" data-category="all">Alle</button>
+                    <button class="category-btn" data-category="vegetables">Gemüse</button>
+                    <button class="category-btn" data-category="herbs">Kräuter</button>
+                    <button class="category-btn" data-category="fruits">Obst</button>
+                    <button class="category-btn" data-category="flowers">Blumen</button>
+                </div>
+                <div id="plantList" class="plant-list">
+                    <!-- Pflanzen werden hier dynamisch geladen -->
+                </div>
+            </div>
+
+            <div class="tips-section">
+                <h2>Garten-Tipps</h2>
+                <button id="showTipsBtn" class="btn btn-tips">Tipps anzeigen</button>
+                <div id="tipsContent" class="tips-content hidden">
+                    <div class="tip">
+                        <h3>🌿 Fruchtfolge</h3>
+                        <p>Wechsle jährlich zwischen Stark-, Mittel- und Schwachzehrern ab, um den Boden zu schonen.</p>
+                    </div>
+                    <div class="tip">
+                        <h3>🤝 Gute Nachbarschaft</h3>
+                        <p>Tomaten und Basilikum vertragen sich gut, während Kartoffeln und Tomaten sich nicht mögen.</p>
+                    </div>
+                    <div class="tip">
+                        <h3>💧 Bewässerung</h3>
+                        <p>Gieße morgens oder abends, nie in der prallen Sonne. Weniger, aber dafür durchdringend gießen.</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Modal für Pflanze hinzufügen -->
+        <div id="plantModal" class="modal hidden">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h2>Pflanze hinzufügen</h2>
+                <form id="plantForm">
+                    <div class="form-group">
+                        <label for="plantName">Pflanzenname:</label>
+                        <input type="text" id="plantName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="plantCategory">Kategorie:</label>
+                        <select id="plantCategory" required>
+                            <option value="vegetables">Gemüse</option>
+                            <option value="herbs">Kräuter</option>
+                            <option value="fruits">Obst</option>
+                            <option value="flowers">Blumen</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="plantPosition">Position (X,Y):</label>
+                        <input type="number" id="plantX" placeholder="X" min="0" max="9" required>
+                        <input type="number" id="plantY" placeholder="Y" min="0" max="9" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Pflanze hinzufügen</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
